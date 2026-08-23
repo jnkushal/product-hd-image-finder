@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HD Product Image Finder | 3 HD Watermark-Free Images & Source URLs</title>
+  <meta name="description" content="Search any product name, model, and specification to retrieve 3 authentic, high-definition, non-duplicate, watermark-free images with verified source URLs.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <!-- Background Glow & Grid Elements -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Header / Navbar -->
+    <header class="app-header">
+      <div class="brand-container">
+        <div class="brand-icon">
+          <i class="fa-solid fa-camera-retro"></i>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span>HD</span>Vision<span class="badge-pro">PRO</span>
+          </div>
+          <p class="brand-subtitle">Curated Watermark-Free HD Product Imagery</p>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="status-pill watermark-pill">
+          <i class="fa-solid fa-shield-check"></i>
+          <span>Zero Watermarks</span>
+        </div>
+        <div class="status-pill dedup-pill">
+          <i class="fa-solid fa-clone-slash"></i>
+          <span>Non-Duplicate Engine</span>
+        </div>
+        <div class="status-pill hd-pill">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Ultra HD / 4K</span>
+        </div>
+        <button id="theme-toggle-btn" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Hero & Search Section -->
+      <section class="search-hero-section">
+        <div class="hero-header">
+          <span class="hero-tag"><i class="fa-solid fa-cube"></i> Precision Product Media Retrieval</span>
+          <h1 class="hero-title">Retrieve 3 High-Definition Product Assets</h1>
+          <p class="hero-description">
+            Provide the <strong>Product Name</strong>, <strong>Model</strong>, and <strong>Key Specification</strong>. Our engine retrieves 3 unique, full-resolution HD images directly linked to their authoritative sources with watermark prevention.
+          </p>
+        </div>
+
+        <!-- 3-Input Search Form -->
+        <form id="search-form" class="search-card-form" autocomplete="off">
+          <div class="inputs-grid">
+            
+            <!-- Input 1: Product Name -->
+            <div class="form-group">
+              <label for="input-product-name" class="form-label">
+                <span class="label-number">1</span>
+                <span>Product Name</span>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-tag input-icon"></i>
+                <input 
+                  type="text" 
+                  id="input-product-name" 
+                  class="form-input" 
+                  placeholder="e.g. Sony Wireless Headphones" 
+                  required
+                  spellcheck="false"
+                >
+                <button type="button" class="clear-input-btn" title="Clear" aria-label="Clear Product Name"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <span class="input-hint">Manufacturer or general product type</span>
+            </div>
+
+            <!-- Input 2: Model -->
+            <div class="form-group">
+              <label for="input-model" class="form-label">
+                <span class="label-number">2</span>
+                <span>Model / Series</span>
+                <span class="required-star">*</span>
+              </label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-barcode input-icon"></i>
+                <input 
+                  type="text" 
+                  id="input-model" 
+                  class="form-input" 
+                  placeholder="e.g. WH-1000XM5" 
+                  required
+                  spellcheck="false"
+                >
+                <button type="button" class="clear-input-btn" title="Clear" aria-label="Clear Model"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <span class="input-hint">Exact model code, version, or series</span>
+            </div>
+
+            <!-- Input 3: Key Specification -->
+            <div class="form-group">
+              <label for="input-spec" class="form-label">
+                <span class="label-number">3</span>
+                <span>Key Specification</span>
+              </label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-sliders input-icon"></i>
+                <input 
+                  type="text" 
+                  id="input-spec" 
+                  class="form-input" 
+                  placeholder="e.g. Silver Noise Cancelling 30h" 
+                  spellcheck="false"
+                >
+                <button type="button" class="clear-input-btn" title="Clear" aria-label="Clear Specification"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+              <span class="input-hint">Color, capacity, sensors, or features</span>
+            </div>
+
+          </div>
+
+          <!-- Form Submit & Controls -->
+          <div class="form-actions-row">
+            <!-- Preset Quick Selectors -->
+            <div class="presets-container">
+              <span class="presets-label"><i class="fa-solid fa-bolt"></i> Quick Demo Presets:</span>
+              <div class="preset-chips-scroll">
+                <button type="button" class="preset-chip" data-name="Sony Headphones" data-model="WH-1000XM5" data-spec="Silver Wireless Noise Cancelling 30h">
+                  🎧 Sony WH-1000XM5
+                </button>
+                <button type="button" class="preset-chip" data-name="Apple iPhone" data-model="15 Pro" data-spec="Natural Titanium 256GB A17 Pro">
+                  📱 iPhone 15 Pro
+                </button>
+                <button type="button" class="preset-chip" data-name="Tesla" data-model="Model S Plaid" data-spec="Midnight Cherry Red Tri-Motor 1020hp">
+                  🚗 Tesla Model S Plaid
+                </button>
+                <button type="button" class="preset-chip" data-name="Nikon Mirrorless" data-model="Z9" data-spec="45.7MP 8K Full-Frame FX">
+                  📷 Nikon Z9
+                </button>
+                <button type="button" class="preset-chip" data-name="Apple MacBook Pro" data-model="16-inch M3 Max" data-spec="Space Black 36GB RAM Liquid Retina XDR">
+                  💻 MacBook Pro M3
+                </button>
+                <button type="button" class="preset-chip" data-name="Dyson Vacuum" data-model="V15 Detect" data-spec="Laser Slim Fluffy Cordless HEPA">
+                  🌀 Dyson V15
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-btn-wrapper">
+              <button type="submit" id="search-btn" class="primary-btn">
+                <span class="btn-text">Retrieve 3 HD Images</span>
+                <i class="fa-solid fa-arrow-right-long btn-icon"></i>
+                <div class="btn-glow"></div>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Active Loading State with Live Radar Scanner -->
+      <section id="loading-state" class="loading-state-section hidden">
+        <div class="scanner-card">
+          <div class="radar-box">
+            <div class="radar-pulse"></div>
+            <div class="radar-pulse-2"></div>
+            <div class="radar-scanner-line"></div>
+            <i class="fa-solid fa-satellite-dish radar-center-icon"></i>
+          </div>
+
+          <div class="scanner-text-content">
+            <h3 class="scanner-title">Scanning Image Repositories for HD Assets...</h3>
+            <p id="scanner-current-step" class="scanner-step-text">Initiating high-resolution search queries...</p>
+            
+            <div class="scanner-progress-list">
+              <div class="step-item step-1 active" id="p-step-1">
+                <i class="fa-solid fa-circle-notch fa-spin step-icon"></i>
+                <span>1. Fetching high-resolution candidate images</span>
+              </div>
+              <div class="step-item step-2" id="p-step-2">
+                <i class="fa-regular fa-circle step-icon"></i>
+                <span>2. Filtering watermark patterns & stock photo previews</span>
+              </div>
+              <div class="step-item step-3" id="p-step-3">
+                <i class="fa-regular fa-circle step-icon"></i>
+                <span>3. Applying perceptual deduplication & angle diversity</span>
+              </div>
+              <div class="step-item step-4" id="p-step-4">
+                <i class="fa-regular fa-circle step-icon"></i>
+                <span>4. Verifying direct HD image streams & source URLs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Error State -->
+      <section id="error-state" class="error-state-section hidden">
+        <div class="error-card">
+          <div class="error-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h3 id="error-title" class="error-title">No HD Images Found</h3>
+          <p id="error-message" class="error-desc">We couldn't retrieve clean HD images for this query. Please verify the spelling or try broader keywords.</p>
+          <button type="button" id="retry-btn" class="secondary-btn"><i class="fa-solid fa-rotate-right"></i> Try Another Search</button>
+        </div>
+      </section>
+
+      <!-- Results Showcase Section -->
+      <section id="results-section" class="results-section hidden">
+        
+        <!-- Results Header Banner -->
+        <div class="results-header-banner">
+          <div class="product-summary-meta">
+            <div class="summary-badge-group">
+              <span class="badge-accent"><i class="fa-solid fa-box-open"></i> Results Overview</span>
+              <span class="badge-count" id="results-count-badge">3 of 3 HD Images Retrieved</span>
+            </div>
+            <h2 id="result-product-title" class="product-title-display">Sony Headphones WH-1000XM5</h2>
+            
+            <div class="specs-pill-row" id="specs-pill-container">
+              <div class="spec-pill"><i class="fa-solid fa-tag"></i> <strong>Product:</strong> <span id="res-prod-name">Sony</span></div>
+              <div class="spec-pill"><i class="fa-solid fa-barcode"></i> <strong>Model:</strong> <span id="res-model-name">WH-1000XM5</span></div>
+              <div class="spec-pill"><i class="fa-solid fa-sliders"></i> <strong>Spec:</strong> <span id="res-spec-name">Silver ANC 30h</span></div>
+            </div>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" id="compare-all-btn" class="secondary-btn" title="Compare all 3 HD images side-by-side">
+              <i class="fa-solid fa-table-columns"></i> Compare View
+            </button>
+            <button type="button" id="copy-all-links-btn" class="secondary-btn" title="Copy all 3 image & source links">
+              <i class="fa-solid fa-copy"></i> Copy All URLs
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 HD Images Grid -->
+        <div class="images-grid-container" id="images-grid">
+          <!-- Dynamically populated 3 HD Cards -->
+        </div>
+
+      </section>
+
+      <!-- Search History / Recent Queries Drawer -->
+      <section id="history-section" class="history-section hidden">
+        <div class="history-header">
+          <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent Searches</h3>
+          <button type="button" id="clear-history-btn" class="text-btn">Clear History</button>
+        </div>
+        <div id="history-chips-list" class="history-chips-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span><i class="fa-solid fa-layer-group"></i> HD Vision Pro &bull; Watermark-Free Product Image Engine</span>
+        </div>
+        <div class="footer-right">
+          <span class="feature-tag"><i class="fa-solid fa-check-double"></i> 100% Unique Images</span>
+          <span class="feature-tag"><i class="fa-solid fa-shield-halved"></i> Stock Watermark Filter</span>
+          <span class="feature-tag"><i class="fa-solid fa-link"></i> Verified Direct Sources</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Interactive Fullscreen Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      
+      <!-- Lightbox Header -->
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-badge" id="modal-badge">4K UHD</span>
+          <h4 id="modal-title" class="lightbox-img-title">Product Image</h4>
+        </div>
+        
+        <div class="lightbox-controls">
+          <button type="button" id="modal-zoom-in" class="lightbox-btn" title="Zoom In"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+          <button type="button" id="modal-zoom-out" class="lightbox-btn" title="Zoom Out"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+          <button type="button" id="modal-zoom-reset" class="lightbox-btn" title="Reset Zoom"><i class="fa-solid fa-arrows-rotate"></i></button>
+          <button type="button" id="modal-download-btn" class="lightbox-btn primary-icon-btn" title="Download Full HD"><i class="fa-solid fa-download"></i></button>
+          <button type="button" id="modal-close-btn" class="lightbox-btn close-btn" title="Close (Esc)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+
+      <!-- Lightbox Image Viewport -->
+      <div class="lightbox-viewport" id="lightbox-viewport">
+        <img id="lightbox-img" src="" alt="Full Resolution Product View" class="lightbox-full-img">
+      </div>
+
+      <!-- Lightbox Footer Details -->
+      <div class="lightbox-footer">
+        <div class="lightbox-meta">
+          <div class="meta-item"><i class="fa-solid fa-expand"></i> Dimensions: <strong id="modal-dim">1920 × 1080 px</strong></div>
+          <div class="meta-item"><i class="fa-solid fa-globe"></i> Source: <strong id="modal-source-domain">domain.com</strong></div>
+        </div>
+        <div class="lightbox-actions-group">
+          <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="secondary-btn"><i class="fa-solid fa-arrow-up-right-from-square"></i> Visit Source Page</a>
+          <button type="button" id="modal-copy-img-btn" class="secondary-btn"><i class="fa-solid fa-copy"></i> Copy Image Link</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Comparison Side-by-Side Modal -->
+  <div id="compare-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-backdrop" id="compare-backdrop"></div>
+    <div class="lightbox-dialog compare-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title-wrap">
+          <span class="lightbox-badge">Side-by-Side</span>
+          <h4 class="lightbox-img-title">3 HD Product Perspectives Comparison</h4>
+        </div>
+        <button type="button" id="compare-close-btn" class="lightbox-btn close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="compare-grid" id="compare-grid">
+        <!-- 3 side-by-side images -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
